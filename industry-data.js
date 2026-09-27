@@ -6,8 +6,8 @@ window.QAZ_INDUSTRIES = {
     code: '01 / ENERGY',
     sourceName: 'qz.energy',
     sourceUrl: 'https://qz.energy/',
-    sourceReleaseId: 'qz-energy-newsroom-4100f6a1-20260826',
-    release: 'Выпуск qz-energy-newsroom-4100f6a1-20260826 · данные на 6 августа',
+    sourceReleaseId: 'qz-energy-v2-content-restoration-20260913-1225',
+    release: 'Выпуск qz-energy-v2-content-restoration-20260913-1225 · данные на 29 августа',
     status: 'Действующий отраслевой продукт',
     summary: 'Производство энергии, сети, коридоры, объекты и события отрасли в едином публичном контуре.',
     about: 'Профиль связывает показатель с периодом, объектом на карте и материалом, который объясняет изменение. От национального значения можно перейти к инфраструктурному объекту и первоисточнику.',
@@ -18,10 +18,10 @@ window.QAZ_INDUSTRIES = {
       { value: '38', label: 'источников', period: 'реестр выпуска' }
     ],
     indicators: [
-      { name: 'Выработка электроэнергии', value: '63,4', unit: 'млрд кВт·ч', period: 'I полугодие 2026', note: 'Национальный показатель', url: 'https://qz.energy/indicators.html' },
-      { name: 'Выработка объектов ВИЭ', value: '5,1', unit: 'млрд кВт·ч', period: 'I полугодие 2026', note: 'Опубликованный срез ВИЭ', url: 'https://qz.energy/indicators.html' },
-      { name: 'Рост выработки ВИЭ', value: '21,2', unit: '%', period: 'I полугодие 2026 к 2025', note: 'Сопоставление периодов', url: 'https://qz.energy/indicators.html' },
-      { name: 'Введено проектов ВИЭ', value: '7', unit: 'проектов', period: '2026', note: 'На дату публикации', url: 'https://qz.energy/indicators.html' }
+      { name: 'Выработка электроэнергии', value: '63,4', unit: 'млрд кВт·ч', period: 'I полугодие 2026', note: 'Национальный показатель', url: 'https://qz.energy/data/' },
+      { name: 'Выработка объектов ВИЭ', value: '5,1', unit: 'млрд кВт·ч', period: 'I полугодие 2026', note: 'Опубликованный срез ВИЭ', url: 'https://qz.energy/data/' },
+      { name: 'Рост выработки ВИЭ', value: '21,2', unit: '%', period: 'I полугодие 2026 к 2025', note: 'Сопоставление периодов', url: 'https://qz.energy/data/' },
+      { name: 'Введено проектов ВИЭ', value: '7', unit: 'проектов', period: '2026', note: 'На дату публикации', url: 'https://qz.energy/data/' }
     ],
     chain: [
       { title: 'Ресурс', text: 'уголь, нефть, газ, вода, ветер и солнце' },
@@ -38,10 +38,10 @@ window.QAZ_INDUSTRIES = {
     coverage: { 'Показатели': 'ready', 'Карта': 'ready', 'Паспорта объектов': 'ready', 'Редакция': 'ready', 'Машинные данные': 'partial', 'Практические сервисы': 'gap', 'Методика и источники': 'ready' },
     gaps: ['Занятость и профессии по отрасли', 'Добавленная стоимость и производительность', 'Полная цепочка межотраслевых входов и выходов', 'Сопоставление с соседними странами и мировыми рынками'],
     sources: [
-      { label: 'Показатели', url: 'https://qz.energy/indicators.html' },
-      { label: 'Карта', url: 'https://qz.energy/map.html' },
-      { label: 'Объекты', url: 'https://qz.energy/objects.html' },
-      { label: 'Источники', url: 'https://qz.energy/sources.html' }
+      { label: 'Показатели', url: 'https://qz.energy/data/' },
+      { label: 'Карта', url: 'https://qz.energy/map/' },
+      { label: 'Объекты', url: 'https://qz.energy/assets/index.html' },
+      { label: 'Источники', url: 'https://qz.energy/sources/' }
     ]
   },
   space: {
@@ -51,22 +51,22 @@ window.QAZ_INDUSTRIES = {
     code: '02 / SPACE',
     sourceName: 'Qazaqstan.Space',
     sourceUrl: 'https://qazaqstan.space/',
-    sourceReleaseId: '2026-08-25.2',
-    release: 'Выпуск 2026-08-25.2 · данные на 25 августа',
+    sourceReleaseId: '20260924T130716Z-b60a2bb-static-release',
+    release: 'Выпуск 20260924T130716Z-b60a2bb-static-release · данные на 28 августа',
     status: 'Проверяемый отраслевой атлас',
     summary: 'Объекты, спутниковые программы, наземная инфраструктура, редакционные сигналы и первичные источники.',
     about: 'Сильная сторона профиля — доказательная модель. Каждый вывод можно связать с объектом, фактом и источником, а карта выступает не украшением, а навигацией по инфраструктуре отрасли.',
     kpis: [
       { value: '32', label: 'объекта и системы', period: 'публичный атлас' },
-      { value: '146', label: 'проверенных фактов', period: 'корпус выпуска' },
-      { value: '26', label: 'материалов', period: 'редакционная лента' },
-      { value: '151', label: 'источник', period: 'реестр доказательств' }
+      { value: '147', label: 'проверенных фактов', period: 'корпус выпуска' },
+      { value: '27', label: 'материалов', period: 'редакционная лента' },
+      { value: '152', label: 'источник', period: 'реестр доказательств' }
     ],
     indicators: [
-      { name: 'Объекты и системы', value: '32', unit: 'ед.', period: 'выпуск 2026-08-25.2', note: 'Инфраструктура и программы', url: 'https://qazaqstan.space/infrastructure' },
-      { name: 'Проверяемые утверждения', value: '146', unit: 'фактов', period: 'выпуск 2026-08-25.2', note: 'С типом, статусом и границей вывода', url: 'https://qazaqstan.space/data' },
-      { name: 'Редакционные сигналы', value: '34', unit: 'сигнала', period: 'выпуск 2026-08-25.2', note: 'Датированные отраслевые события', url: 'https://qazaqstan.space/media' },
-      { name: 'Проверенные источники', value: '151', unit: 'источник', period: '25 августа 2026', note: 'Государственные, официальные и исследовательские', url: 'https://qazaqstan.space/register' }
+      { name: 'Объекты и системы', value: '32', unit: 'ед.', period: 'выпуск 20260924T130716Z-b60a2bb-static-release', note: 'Инфраструктура и программы', url: 'https://qazaqstan.space/infrastructure' },
+      { name: 'Проверяемые утверждения', value: '147', unit: 'фактов', period: 'выпуск 20260924T130716Z-b60a2bb-static-release', note: 'С типом, статусом и границей вывода', url: 'https://qazaqstan.space/data' },
+      { name: 'Редакционные сигналы', value: '35', unit: 'сигнала', period: 'выпуск 20260924T130716Z-b60a2bb-static-release', note: 'Датированные отраслевые события', url: 'https://qazaqstan.space/media' },
+      { name: 'Проверенные источники', value: '152', unit: 'источник', period: '28 августа 2026', note: 'Государственные, официальные и исследовательские', url: 'https://qazaqstan.space/register' }
     ],
     chain: [
       { title: 'Инфраструктура', text: 'космодромы, центры управления и наземные комплексы' },
@@ -97,7 +97,7 @@ window.QAZ_INDUSTRIES = {
     sourceName: 'QAZ.FARM',
     sourceUrl: 'https://qaz.farm/',
     sourceReleaseId: '2026-08-21.1',
-    release: 'Выпуск 2026-08-21.1 · данные на 24 августа',
+    release: 'Выпуск 2026-08-21.1 · данные на 15 сентября',
     status: 'Сезонный отраслевой продукт',
     summary: 'Статистика производства, состояние сезона, региональные профили, сущности и официальные маршруты поддержки.',
     about: 'Отрасль нельзя читать по одному периоду. Годовой выпуск, оперативные данные, сезонные наблюдения и сервисные маршруты здесь разделены; для каждого указаны границы применимости.',
@@ -105,15 +105,15 @@ window.QAZ_INDUSTRIES = {
       { value: '6', label: 'временных рядов', period: '149 наблюдений' },
       { value: '20', label: 'регионов', period: 'публичные профили' },
       { value: '35', label: 'сущностей', period: 'общий реестр' },
-      { value: '75', label: 'источников', period: 'проверенный выпуск' }
+      { value: '76', label: 'источников', period: 'проверенный выпуск' }
     ],
     indicators: [
       { name: 'Валовый выпуск', value: '9 771,5', unit: 'млрд ₸', period: '2025', note: 'Сельское, лесное и рыбное хозяйство', url: 'https://qaz.farm/data/' },
       { name: 'Индекс объёма', value: '105,9', unit: '%', period: '2025 к предыдущему году', note: 'Официальная статистика', url: 'https://qaz.farm/data/' },
-      { name: 'Зерно в наличии', value: '6,99', unit: 'млн т', period: 'на 1 июля 2026', note: 'Зерновые и бобовые культуры', url: 'https://qaz.farm/data/' },
-      { name: 'Коровье молоко', value: '1,89', unit: 'млн т', period: 'январь–июнь 2026', note: 'Произведено за шесть месяцев', url: 'https://qaz.farm/data/' },
-      { name: 'Скот и птица на убой', value: '938,2', unit: 'тыс. т', period: 'январь–июнь 2026', note: 'В живом весе', url: 'https://qaz.farm/data/' },
-      { name: 'Куриные яйца', value: '2,38', unit: 'млрд шт.', period: 'январь–июнь 2026', note: 'Произведено за шесть месяцев', url: 'https://qaz.farm/data/' }
+      { name: 'Зерно в наличии', value: '6,58', unit: 'млн т', period: 'на 1 августа 2026', note: 'Зерновые и бобовые культуры', url: 'https://qaz.farm/data/' },
+      { name: 'Коровье молоко', value: '2,30', unit: 'млн т', period: 'январь–июль 2026', note: 'Произведено за семь месяцев', url: 'https://qaz.farm/data/' },
+      { name: 'Скот и птица на убой', value: '1 074,0', unit: 'тыс. т', period: 'январь–июль 2026', note: 'В живом весе', url: 'https://qaz.farm/data/' },
+      { name: 'Куриные яйца', value: '2,82', unit: 'млрд шт.', period: 'январь–июль 2026', note: 'Произведено за семь месяцев', url: 'https://qaz.farm/data/' }
     ],
     chain: [
       { title: 'Ресурсы', text: 'земля, вода, семена, корма и техника' },
@@ -143,21 +143,21 @@ window.QAZ_INDUSTRIES = {
     code: '04 / WATER',
     sourceName: 'QAZ.FISH',
     sourceUrl: 'https://qaz.fish/',
-    sourceReleaseId: 'qazgeo-20260825T102556931z',
-    release: 'Выпуск qazgeo-20260825T102556931z · данные на 25 августа',
+    sourceReleaseId: 'qazgeo-20260827T172952105z',
+    release: 'Выпуск qazgeo-20260827T172952105z · данные на 27 августа',
     status: 'Географический сервис и база знаний',
     summary: 'Водоёмы, виды рыб, правила, сезонные условия, обучение и подготовка поездки на общей географической основе.',
     about: 'QAZ.FISH связывает задачу пользователя с каталогом, картой, правилами и материалами для подготовки поездки. Чувствительные точки и личный журнал не публикуются.',
     kpis: [
       { value: '20', label: 'регионов', period: 'география страны' },
       { value: '268', label: 'водных объектов', period: 'публичный каталог' },
-      { value: '28', label: 'подробных профилей', period: 'проверенные карточки' },
+      { value: '30', label: 'подробных профилей', period: 'проверенные карточки' },
       { value: '20', label: 'уроков', period: 'практическая академия' }
     ],
     indicators: [
       { name: 'Региональный охват', value: '20', unit: 'регионов', period: 'публичный срез', note: 'Карта Казахстана', url: 'https://qaz.fish/map' },
       { name: 'Каталог водных объектов', value: '268', unit: 'объектов', period: 'публичный срез', note: 'Озёра, реки и водохранилища', url: 'https://qaz.fish/waters' },
-      { name: 'Подробные паспорта', value: '28', unit: 'профилей', period: 'публичный срез', note: 'Виды, доступ, сезонность и проверки', url: 'https://qaz.fish/waters' },
+      { name: 'Подробные паспорта', value: '30', unit: 'профилей', period: 'публичный срез', note: 'Виды, доступ, сезонность и проверки', url: 'https://qaz.fish/waters' },
       { name: 'Практическая академия', value: '20', unit: 'уроков', period: 'август 2026', note: 'Безопасность, снасти и чтение воды', url: 'https://qaz.fish/learn' }
     ],
     chain: [

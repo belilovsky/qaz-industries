@@ -1,8 +1,8 @@
 /* AV DS 4 token consumption boundary. Product aliases are intentionally kept
    here so components and layouts never redefine design-system primitives. */
 @layer avds.tokens {
-  html[data-design-system="avds4"][data-av-theme="institutional"],
-  html[data-design-system="avds4"]:not([data-av-theme]) {
+  html[data-design-system="avds4"],
+  html[data-design-system="avds4"][data-av-theme="institutional"] {
     --av-color-background: #f6f9fc;
     --av-color-foreground: #020617;
     --av-color-surface: #ffffff;

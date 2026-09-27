@@ -1,7 +1,7 @@
 {
   "schema_version": "qaz-industries-portfolio-integration-registry-v1",
   "product_id": "qaz-industries",
-  "evaluated_at": "2026-08-26T12:03:38Z",
+  "evaluated_at": "2026-09-16T14:36:30Z",
   "measurement": {
     "basis": "confirmed source contracts and public evidence; link metadata is not runtime data integration",
     "scoped_surfaces": 12,
@@ -59,12 +59,13 @@
       "provider_url": "https://qlake.tech/",
       "relationship": "release-time-reviewed-snapshot",
       "status": "public-snapshot-verified",
-      "upstream_revision": "3490a750dfc2b2a1454db842d1b342f608705ade",
+      "upstream_revision": "0ed2b573417ba3332722e2ce3b8200b978d5735ed940e5757b3b0a231ba94669",
       "evidence": [
         {"path": "data/qazlake-public-snapshot.v1.json", "url": "https://qaz.industries/data/qazlake-public-snapshot.v1.json"},
-        {"url": "https://qlake.tech/health", "kind": "upstream-health"}
+        {"url": "https://nationalbank.kz/ru/news/grafik-prinyatiya-resheniy-po-bazovoy-stavke", "kind": "primary-source"},
+        {"url": "https://stat.gov.kz/ru/news/", "kind": "primary-source"}
       ],
-      "notes": "Only three reviewed macro indicators are published; regional and water modules remain degraded."
+      "notes": "Only three reviewed macro indicators are published, each carrying its exact primary-source URL; the regional and water modules sit outside this snapshot's scope."
     },
     {
       "id": "qazgeo",
@@ -72,7 +73,7 @@
       "provider_url": "https://qgeo.tech/",
       "relationship": "release-time-reviewed-snapshot",
       "status": "public-snapshot-verified",
-      "upstream_revision": "d05cde433e96808f8afac9a2a6510e237c023f26",
+      "upstream_revision": "cffc8e7900236f2c28a7f58193e89cd660ddbfbc",
       "evidence": [
         {"path": "data/qazgeo-public-snapshot.v1.json", "url": "https://qaz.industries/data/qazgeo-public-snapshot.v1.json"},
         {"path": "data/qazgeo-public-layer-registry.v1.json", "url": "https://qaz.industries/data/qazgeo-public-layer-registry.v1.json"},
@@ -136,7 +137,7 @@
       "provider_url": "https://qz.energy/",
       "relationship": "curated-profile-projection",
       "status": "public-snapshot-verified",
-      "release_id": "qz-energy-newsroom-4100f6a1-20260826",
+      "release_id": "qz-energy-v2-content-restoration-20260913-1225",
       "evidence": [{"url": "https://qz.energy/data/thematic-release.json", "kind": "thematic-release"}]
     },
     {
@@ -145,7 +146,7 @@
       "provider_url": "https://qazaqstan.space/",
       "relationship": "curated-profile-projection",
       "status": "public-snapshot-verified",
-      "release_id": "2026-08-25.2",
+      "release_id": "20260916T132730Z-525c345-static-release",
       "evidence": [{"url": "https://qazaqstan.space/data/v1/index.json", "kind": "public-data-index"}]
     },
     {
@@ -163,7 +164,7 @@
       "provider_url": "https://qaz.fish/",
       "relationship": "curated-profile-projection",
       "status": "public-snapshot-verified",
-      "release_id": "qazgeo-20260825T102556931z",
+      "release_id": "qazgeo-20260827T172952105z",
       "evidence": [{"url": "https://qaz.fish/data/thematic-release.json", "kind": "thematic-release"}]
     }
   ],

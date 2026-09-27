@@ -3,11 +3,11 @@
   "status": "ready",
   "provider": {
     "service": "qazgeo",
-    "source_revision": "d05cde433e96808f8afac9a2a6510e237c023f26",
+    "source_revision": "cffc8e7900236f2c28a7f58193e89cd660ddbfbc",
     "health_url": "https://qgeo.tech/health/ready",
     "layer_registry_url": "https://qgeo.tech/api/v1/layers"
   },
-  "retrieved_at": "2026-08-13T10:45:42Z",
+  "retrieved_at": "2026-09-16T14:36:10Z",
   "publication_mode": "reviewed-static-metadata",
   "layers": [
     {
@@ -20,14 +20,14 @@
       "contract": "qazgeo-layer/v1",
       "dataset_status": "versioned_snapshot",
       "contract_url": "https://qgeo.tech/tiles/regions",
-      "source_url": "https://qgeo.tech",
+      "source_url": "https://github.com/arodionoff/geokz/tree/main/inst/shape",
       "provenance": {
         "label": "Регионы QazGeo",
         "attribution": "QazGeo"
       },
       "license": {
         "status": "documented",
-        "note": "Управляемый QazGeo справочный набор административных границ."
+        "note": "Управляемый QazGeo справочный набор административных границ. GeoKZ contributors (arodionoff/geokz), CC-BY-4.0; производный ADM1-снапшот QazGeo."
       },
       "coverage": {
         "scope": "Казахстан",
@@ -42,12 +42,12 @@
         "geometry"
       ],
       "freshness": {
-        "data_updated_at": "2026-07-17",
-        "schema_updated_at": "2026-07-27",
+        "data_updated_at": "2026-08-20",
+        "schema_updated_at": "2026-08-20",
         "observed_at": null,
         "refresh_slo_seconds": 86400
       },
-      "limitations": "Актуальность границ определяется версией снапшота; изменения административной реформы публикуются отдельным lineage."
+      "limitations": "Открытый производный снапшот GeoKZ 2024 не является официальной публикацией НИПД; актуальность определяется закреплённой версией и CC-BY-4.0 attribution."
     },
     {
       "id": "infrastructure",
@@ -248,7 +248,7 @@
         "scope": "Нормализованный каталог водных объектов",
         "status": "unknown",
         "geographies": null,
-        "geometry": "Polygon"
+        "geometry": "Point"
       },
       "public_projection": [
         "name",

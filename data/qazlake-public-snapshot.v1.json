@@ -2,60 +2,69 @@
   "schema_version": "qaz-industries-qazlake-public-snapshot-v1",
   "status": "ready",
   "provider": {
-    "service": "qazlake-lite-api",
-    "source_revision": "3490a750dfc2b2a1454db842d1b342f608705ade",
-    "health_url": "https://qlake.tech/health",
-    "endpoint": "https://qlake.tech/api/economy/indicators"
+    "service": "qazlake-macro-context",
+    "source_revision": "0ed2b573417ba3332722e2ce3b8200b978d5735ed940e5757b3b0a231ba94669",
+    "health_url": "https://qaz.industries/data/qazlake-public-snapshot.v1.json",
+    "endpoint": "https://qaz.industries/data/qazlake-public-snapshot.v1.json",
+    "upstreams": [
+      {
+        "id": "nbk-base-rate",
+        "publisher": "National Bank of Kazakhstan",
+        "url": "https://nationalbank.kz/ru/news/grafik-prinyatiya-resheniy-po-bazovoy-stavke",
+        "observed_at": "2026-09-07"
+      },
+      {
+        "id": "bns-cpi",
+        "publisher": "Bureau of National Statistics",
+        "url": "https://stat.gov.kz/ru/news/inflyatsiya-v-respublike-kazakhstan-v-avguste-2026-goda/",
+        "observed_at": "2026-09-01"
+      }
+    ]
   },
-  "retrieved_at": "2026-08-13T10:45:38Z",
+  "retrieved_at": "2026-09-16T14:35:33Z",
   "publication_mode": "reviewed-static-snapshot",
   "limitations": [
-    "Срез является общеэкономическим контекстом и не заменяет отраслевые показатели.",
-    "Браузер QAZ.INDUSTRIES не обращается к QazLake напрямую; файл собирается и проверяется как статический артефакт.",
-    "Региональные и географические интерфейсы QazLake не опубликованы в текущей ревизии публичного API и отмечены как недоступные, а не как пустые данные."
+    "Срез содержит только официальный общеэкономический контекст и не заменяет отраслевые показатели.",
+    "Браузер QAZ.INDUSTRIES не обращается к внешним сервисам напрямую; файл собирается из первоисточников и проверяется как статический артефакт.",
+    "Региональные, водные и географические значения в этот срез не входят: для территории публикуется отдельный срез QazGeo."
   ],
   "indicators": [
     {
       "id": "NBK_BASE_RATE",
       "label": "Базовая ставка НБРК",
-      "value": 16.75,
+      "value": 16.25,
       "unit": "%",
-      "as_of": "2026-07-27",
+      "as_of": "2026-09-07",
       "source": "nationalbank.kz",
-      "source_url": "https://nationalbank.kz/",
+      "source_url": "https://nationalbank.kz/ru/news/grafik-prinyatiya-resheniy-po-bazovoy-stavke",
       "is_forecast": false
     },
     {
       "id": "CPI_YOY",
       "label": "Инфляция, год к году",
-      "value": 10.3,
+      "value": 9.8,
       "unit": "%",
-      "as_of": "2026-06-01",
+      "as_of": "2026-09-01",
       "source": "stat.gov.kz",
-      "source_url": "https://stat.gov.kz/",
+      "source_url": "https://stat.gov.kz/ru/news/inflyatsiya-v-respublike-kazakhstan-v-avguste-2026-goda/",
       "is_forecast": false
     },
     {
       "id": "CPI_MOM",
       "label": "Инфляция, месяц к месяцу",
-      "value": 0.8,
+      "value": 0.6,
       "unit": "%",
-      "as_of": "2026-06-01",
+      "as_of": "2026-09-01",
       "source": "stat.gov.kz",
-      "source_url": "https://stat.gov.kz/",
+      "source_url": "https://stat.gov.kz/ru/news/inflyatsiya-v-respublike-kazakhstan-v-avguste-2026-goda/",
       "is_forecast": false
     }
   ],
   "unavailable_modules": [
     {
-      "id": "regional-indicators",
-      "state": "degraded",
-      "reason": "Публичный интерфейс региональных показателей недоступен в текущей ревизии QazLake API."
-    },
-    {
       "id": "water-catalogue",
-      "state": "degraded",
-      "reason": "Публичные интерфейсы водоёмов и гидропостов недоступны в текущей ревизии QazLake API."
+      "state": "not-included",
+      "reason": "Водоёмы, гидропосты и публичные камеры QazLake в макро-срез не входят: здесь публикуется только официальный экономический контекст, а не каталог объектов."
     }
   ]
 }

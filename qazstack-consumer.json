@@ -64,7 +64,10 @@
   "upstreams": [
     {
       "id": "qazlake",
-      "origin": "https://qlake.tech",
+      "origins": [
+        "https://nationalbank.kz",
+        "https://stat.gov.kz"
+      ],
       "connection": "release-time-reviewed-snapshot",
       "refresh_command": "python3 scripts/refresh_qazlake_snapshot.py"
     },

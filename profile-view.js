@@ -295,7 +295,6 @@
               </div>
               <span class="av-badge av-badge--success">ссылка проверена</span>
             </div>
-            <p class="av-source-registry__record-description">Ссылка ведёт к разделу «${escapeHtml(item.label)}». QAZ показывает метаданные ссылки и не копирует исходный реестр.</p>
             <dl class="av-source-registry__metadata">
               <div class="av-source-registry__metadata-row"><dt>Продукт</dt><dd>${escapeHtml(profile.sourceName)}</dd></div>
               <div class="av-source-registry__metadata-row"><dt>Срез</dt><dd>${escapeHtml(profile.release)}</dd></div>

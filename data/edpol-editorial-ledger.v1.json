@@ -18,7 +18,7 @@
     {"source_id": "qazaqstan-space", "canonical_url": "https://qazaqstan.space/", "status": "review-required", "evidence_state": "link-metadata-only", "required_checks": ["sourceReview", "rightsReview"], "reviewer_id": null, "reviewed_at": null, "capture_manifest": null},
     {"source_id": "qaz-farm", "canonical_url": "https://qaz.farm/", "status": "review-required", "evidence_state": "link-metadata-only", "required_checks": ["sourceReview", "rightsReview"], "reviewer_id": null, "reviewed_at": null, "capture_manifest": null},
     {"source_id": "qaz-fish", "canonical_url": "https://qaz.fish/", "status": "review-required", "evidence_state": "link-metadata-only", "required_checks": ["sourceReview", "rightsReview"], "reviewer_id": null, "reviewed_at": null, "capture_manifest": null},
-    {"source_id": "qazlake-macro", "canonical_url": "https://qlake.tech/api/economy/indicators", "status": "review-required", "evidence_state": "reviewed-static-snapshot", "required_checks": ["sourceReview", "rightsReview", "legalReview"], "reviewer_id": null, "reviewed_at": null, "capture_manifest": null},
+    {"source_id": "qazlake-macro", "canonical_url": "https://nationalbank.kz/ru/news/grafik-prinyatiya-resheniy-po-bazovoy-stavke", "status": "review-required", "evidence_state": "reviewed-static-snapshot", "required_checks": ["sourceReview", "rightsReview", "legalReview"], "reviewer_id": null, "reviewed_at": null, "capture_manifest": null},
     {"source_id": "qazgeo-territory", "canonical_url": "https://qgeo.tech/api/v1/layers", "status": "review-required", "evidence_state": "reviewed-static-snapshot", "required_checks": ["sourceReview", "rightsReview"], "reviewer_id": null, "reviewed_at": null, "capture_manifest": null}
   ],
   "materials": [
