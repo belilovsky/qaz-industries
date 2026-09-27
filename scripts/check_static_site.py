@@ -93,9 +93,10 @@ def main() -> int:
             require('<meta name="qaz-asset-version" content="source" />' in source, f"{page}: missing asset version marker")
             require('rel="canonical"' in source, f"{page}: missing canonical URL")
             require('property="og:title"' in source and 'property="og:description"' in source, f"{page}: missing OpenGraph metadata")
-            if page == "benchmarks.html":
+            if page in {"benchmarks.html", "publication.html"}:
                 # Reader-facing content integrity: internal AVDS coverage and
-                # route-contract scores are not useful footer content here.
+                # route-contract scores are not useful footer content on
+                # research and publication-policy routes.
                 require('data-avds-coverage-badge' not in source, f"{page}: AVDS coverage badge leaks operator metadata")
             else:
                 require('data-avds-coverage-badge' in source, f"{page}: missing AVDS coverage badge")
