@@ -6,7 +6,7 @@
     "avds_version": "4.6.0",
     "package_source_revision": "88387252684aefd6b37ad34c55d3a9df537e2832",
     "control_plane_revision": "b5be3206d99726a25880b3d2c2ee92e7e96aa8a8",
-    "synchronized_at": "2026-12-27T15:28:39Z",
+    "synchronized_at": "2026-12-27T15:30:21Z",
     "package_runtime_receipt": "data/avds-package-runtime.v1.json",
     "connected_files": [
       {
@@ -43,7 +43,7 @@
       },
       {
         "path": "data/ui-locale.v1.json",
-        "sha256": "028fe86da07a436bcc818e98c45b148256ce36e79b23816ebdd8fb773463f578"
+        "sha256": "9cbce4647cdba39f28e47d8f7565f2c521158133631353efa316ffdff87261c9"
       },
       {
         "path": "package.json",
