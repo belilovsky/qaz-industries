@@ -60,6 +60,10 @@
     if (Number.isNaN(parsed.getTime())) return MISSING;
     const locale = localeOf(options.locale || activeLocale);
     const dateStyle = options.dateStyle || 'long';
+    // Some Chromium distributions display the ICU fallback M08 for Kazakh.
+    if (locale === 'kk-KZ' && dateStyle === 'long') {
+      return new Intl.DateTimeFormat('ru-RU', { timeZone: 'UTC', day: '2-digit', month: '2-digit', year: 'numeric' }).format(parsed);
+    }
     return new Intl.DateTimeFormat(locale, {
       dateStyle,
       timeZone: options.timeZone || 'UTC',

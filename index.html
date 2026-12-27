@@ -62,44 +62,32 @@
     </header>
 
     <main id="main">
-      <section class="hero shell" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="section-context">Казахстан · индустрии в данных</p>
+      <section class="qi cover shell" aria-labelledby="hero-title">
+        <div>
+          <p class="ey">Казахстан</p>
           <h1 id="hero-title">Профили отраслей</h1>
-          <p class="hero-lead">Показатели, география, объекты и источники — с переходом к отраслевым продуктам, где поддерживаются исходные данные.</p>
-          <div class="hero-actions">
-            <a class="button button-primary av-button av-button--primary" href="industry.html">Открыть профили <span>↗</span></a>
-            <a class="button button-quiet av-button av-button--secondary" href="#map">Открыть карту <span>↗</span></a>
-          </div>
+          <p>Показатели, объекты и источники по четырём отраслям Казахстана.</p>
+          <nav class="qi-links" aria-label="Профили отраслей"><a href="industry.html?sector=energy" aria-label="Энергетика"><svg role="img" aria-label="Энергетика" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8z"/></svg><span>Энергетика</span></a><a href="industry.html?sector=space" aria-label="Космос"><svg role="img" aria-label="Космос" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M4 12C-6 22 10 17 16 13S27 2 20 6"/></svg><span>Космос</span></a><a href="industry.html?sector=farm" aria-label="Сельское хозяйство"><svg role="img" aria-label="Сельское хозяйство" viewBox="0 0 24 24"><path d="M4 21 17 8M9 16C3 16 3 11 3 8Q11 9 9 16M13 12Q7 11 9 4Q15 5 13 12M17 8Q15 3 21 2Q22 9 17 8M9 16Q15 15 17 21Q10 23 9 16M14 12Q19 11 21 16Q16 18 14 12"/></svg><span>Сельское хозяйство</span></a><a href="industry.html?sector=water" aria-label="Водоёмы и рыболовство"><svg role="img" aria-label="Водоёмы и рыболовство" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10 5 14a7 7 0 0 0 14 0C19 10 15 7 12 2ZM9 14Q9 17 12 17"/></svg><span>Водоёмы и рыболовство</span></a></nav>
+          <div class="pair"><a href="#industries">Все 6 направлений →</a><a href="industry.html#compare">Сравнить →</a></div>
         </div>
-
-        <div class="hero-map hero-map--live" aria-label="Реальная карта регионов Казахстана из QazGeo">
-          <div class="map-caption"><span>QazGeo × QAZ.INDUSTRIES</span><strong>20 реальных границ</strong></div>
+        <div class="qi-map">
+          <div class="pair"><strong>Регионы Казахстана</strong><a href="#map">Карта ↗</a></div>
           <div class="qazgeo-map qazgeo-map--hero" data-qazgeo-map data-avds-viz="qazgeo-map" data-map-variant="hero">
             <div class="qazgeo-map__toolbar">
-              <span class="av-badge av-badge--info" data-map-status data-av-state="loading">Загружаем срез QazGeo…</span>
+              <span data-map-status data-av-state="loading">Загружаем срез QazGeo…</span>
               <div class="qazgeo-map__controls" aria-label="Управление картой">
-                <button class="av-button av-button--secondary av-button--sm" type="button" data-map-zoom-out aria-label="Уменьшить карту"><span class="av-icon" data-av-icon="minus" aria-hidden="true">−</span></button>
-                <button class="av-button av-button--secondary av-button--sm" type="button" data-map-zoom-reset>Сбросить</button>
-                <button class="av-button av-button--secondary av-button--sm" type="button" data-map-zoom-in aria-label="Увеличить карту"><span class="av-icon" data-av-icon="plus" aria-hidden="true">+</span></button>
+                <button type="button" data-map-zoom-out aria-label="Уменьшить карту"><span class="av-icon" data-av-icon="minus" aria-hidden="true">−</span></button>
+                <button type="button" data-map-zoom-reset>Сбросить</button>
+                <button type="button" data-map-zoom-in aria-label="Увеличить карту"><span class="av-icon" data-av-icon="plus" aria-hidden="true">+</span></button>
               </div>
             </div>
             <svg data-map-svg viewBox="0 0 1000 560" role="img" aria-label="Реальные границы регионов Казахстана"></svg>
             <div class="qazgeo-map__inspector" id="hero-map-inspector" data-map-inspector role="status" aria-live="polite" aria-atomic="true">Выберите регион…</div>
-            <p class="qazgeo-map__source"><a data-map-source href="https://qgeo.tech/api/v1/mapregion/public/regions-geojson" target="_blank" rel="noreferrer">Источник: QazGeo GeoJSON ↗</a></p>
+            <p class="qazgeo-map__source"><a data-map-source href="https://qgeo.tech/api/v1/mapregion/public/regions-geojson" target="_blank" rel="noreferrer">QazGeo ↗</a></p>
           </div>
         </div>
 
-        <aside class="hero-release" aria-label="Состав первого выпуска">
-          <div class="release-head"><span>публичный выпуск</span><strong>release.json</strong></div>
-          <dl>
-            <div><dt>6</dt><dd>публичных направлений</dd></div>
-            <div><dt>4</dt><dd>маршрута к ответу</dd></div>
-            <div><dt>1</dt><dd>единая карта связей</dd></div>
-            <div><dt>0</dt><dd>выдуманных показателей</dd></div>
-          </dl>
-          <p>Выпуск связывает существующие продукты. Новые значения публикуются только вместе с периодом, источником и датой обновления.</p>
-        </aside>
+
       </section>
 
       <section class="metric-strip shell" aria-label="Принципы проекта">
@@ -200,7 +188,7 @@
             <svg data-map-svg viewBox="0 0 1000 560" role="img" aria-label="Реальные границы регионов Казахстана"></svg>
             <div class="qazgeo-map__inspector" id="map-inspector" data-map-inspector role="status" aria-live="polite" aria-atomic="true">Выберите регион…</div>
             <ul class="qazgeo-map__legend" aria-label="Легенда карты"><li><span class="qazgeo-map__swatch qazgeo-map__swatch--region" aria-hidden="true"></span>граница</li><li><span class="qazgeo-map__swatch qazgeo-map__swatch--focus" aria-hidden="true"></span>фокус</li><li><span class="qazgeo-map__swatch qazgeo-map__swatch--selected" aria-hidden="true"></span>выбранный регион</li></ul>
-            <p class="qazgeo-map__source"><a data-map-source href="https://qgeo.tech/api/v1/mapregion/public/regions-geojson" target="_blank" rel="noreferrer">Источник: QazGeo GeoJSON ↗</a></p>
+            <p class="qazgeo-map__source"><a data-map-source href="https://qgeo.tech/api/v1/mapregion/public/regions-geojson" target="_blank" rel="noreferrer">QazGeo ↗</a></p>
           </div>
         </div>
       </section>

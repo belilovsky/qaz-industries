@@ -3,11 +3,11 @@
   "status": "ready",
   "provider": {
     "service": "qazgeo",
-    "source_revision": "cffc8e7900236f2c28a7f58193e89cd660ddbfbc",
+    "source_revision": "a2b9dddc642f513794db41610d8cd7536e319fc6",
     "health_url": "https://qgeo.tech/health/ready",
     "layer_registry_url": "https://qgeo.tech/api/v1/layers"
   },
-  "retrieved_at": "2026-09-16T14:36:10Z",
+  "retrieved_at": "2026-12-27T15:22:17Z",
   "publication_mode": "reviewed-static-metadata",
   "layers": [
     {
@@ -52,7 +52,7 @@
     {
       "id": "infrastructure",
       "title": "Инфраструктура",
-      "description": "Открытые линии электропередачи, нефтепроводы и газопроводы Казахстана в векторных тайлах Martin.",
+      "description": "Открытые линии электропередачи, нефтепроводы и газопроводы Казахстана на векторной карте.",
       "kind": "vector",
       "status": "stable",
       "public_allowed": true,
@@ -93,7 +93,7 @@
     {
       "id": "national_transport_network",
       "title": "Национальная транспортная сеть",
-      "description": "Датированные основные дороги, железные дороги и паромные линии из управляемого геокаталога.",
+      "description": "Датированные основные дороги, железные дороги и паромные линии из снимка OpenStreetMap.",
       "kind": "vector",
       "status": "stable",
       "public_allowed": true,
@@ -138,7 +138,7 @@
     {
       "id": "national_place_nodes",
       "title": "Логистика, мобильность и путешествия",
-      "description": "Датированные транспортные узлы, дорожный сервис и туристские объекты из управляемого геокаталога.",
+      "description": "Датированные транспортные узлы, дорожный сервис и туристские объекты из снимка OpenStreetMap.",
       "kind": "vector",
       "status": "stable",
       "public_allowed": true,

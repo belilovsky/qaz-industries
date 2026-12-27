@@ -45,7 +45,7 @@
     var inspector = container.querySelector("[data-map-inspector]");
     if (!inspector) return;
     if (!feature) {
-      setText(inspector, "Выберите регион, чтобы увидеть его код и тип.");
+      setText(inspector, container.dataset.mapVariant === "hero" ? "" : "Выберите регион, чтобы увидеть его код и тип.");
       return;
     }
     setText(inspector, feature.name + " · " + feature.id + " · " + feature.type);
@@ -109,7 +109,7 @@
     if (zoomReset) zoomReset.addEventListener("click", function () { scale = 1; updateZoom(); });
     updateZoom();
     updateInspector(container);
-    setStatus(container, "QazGeo · " + model.features.length + " реальных границ · проверенный срез", "ready");
+    setStatus(container, container.dataset.mapVariant === "hero" ? model.features.length + " регионов · QazGeo" : "QazGeo · " + model.features.length + " реальных границ · проверенный срез", "ready");
     var source = container.querySelector("[data-map-source]");
     if (source) source.href = model.source || SOURCE_URL;
   }

@@ -36,7 +36,7 @@ def main() -> int:
         require('data-avds-viz="qazgeo-map"' in index and 'qazgeo-map__legend' in index, "map legend contract")
         require('data-avds-viz="ordinal-coverage"' in profile and 'id="compare-table"' in profile, "coverage chart/table contract")
         require('data-avds-viz="period-comparison"' in profile and 'id="period-comparison"' in profile, "period comparison contract")
-        for marker in ("av-coverage-chart__legend", "av-coverage-chart__track", "av-coverage-chart__source", "localeContract().unit"):
+        for marker in ("av-coverage-chart__legend", 'id="difference-filters"', 'scope="row"', 'scope="col"', 'class="compare-row', 'href="data/industry-profiles.v1.json"', "av-coverage-chart__source", "localeContract().unit"):
             require(marker in profile_view or marker in profile, f"visualization implementation marker missing: {marker}")
     except (OSError, TypeError, ValueError, json.JSONDecodeError) as error:
         print(f"DATA VISUALIZATION CONTRACT FAILED: {error}", file=sys.stderr)

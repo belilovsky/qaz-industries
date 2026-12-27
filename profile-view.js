@@ -89,14 +89,14 @@
     if (coverage.scope) parts.push(String(coverage.scope));
     if (coverage.geographies === null || coverage.status === 'unknown') parts.push('объём не наблюдался');
     const locale = localeContract();
-    if (Number.isFinite(coverage.geographies)) parts.push(`${locale.number(coverage.geographies)} географий`);
+    if (Number.isFinite(coverage.geographies) && coverage.geographies > 1) parts.push(`${locale.number(coverage.geographies)} географий`);
     if (Number.isFinite(coverage.segments)) parts.push(`${locale.number(coverage.segments)} сегментов`);
     if (Number.isFinite(coverage.features)) parts.push(`${locale.number(coverage.features)} объектов`);
     return parts.join(' · ') || 'Покрытие уточняется';
   }
 
   function layerFreshnessLabel(layer) {
-    if (!layer?.freshness?.data_updated_at) return 'Наблюдение не заявлено';
+    if (!layer?.freshness?.data_updated_at) return 'Нет данных наблюдений';
     return `данные на ${dateLabel(layer.freshness.data_updated_at)}`;
   }
 
@@ -109,6 +109,18 @@
   function createProfileView(documentRef, runtime) {
     if (!documentRef || !runtime) throw new Error('Profile view dependencies are required');
     const { escapeHtml, httpsHref } = runtime;
+
+    function metricValue(value) {
+      const plain = value.replace(/\s/g, '').replace(',', '.');
+      if (!/^[-+]?\d+(?:\.\d+)?$/.test(plain)) return escapeHtml(value);
+      const digits = plain.split('.')[1]?.length || 0;
+      return escapeHtml(localeContract().number(plain, { minimumFractionDigits: digits, maximumFractionDigits: digits }));
+    }
+
+    function snapshotLabel(snapshot, state) {
+      const label = state === 'stale' ? 'Срез устарел' : 'Дата среза';
+      return `<span>${label}</span> ${escapeHtml(dateLabel(snapshot.retrieved_at.slice(0, 10)))}`;
+    }
 
     function required(selector) {
       const element = documentRef.querySelector(selector);
@@ -134,8 +146,7 @@
       }
       const state = localeContract().snapshotState(snapshot.retrieved_at);
       setState(status, state);
-      const provider = snapshot.provider;
-      status.textContent = `${state === 'stale' ? localeContract().message('stale') + ' · ' : ''}Проверенный статический срез · ${provider.service} · ревизия ${provider.source_revision} · получен ${dateLabel(snapshot.retrieved_at.slice(0, 10))}`;
+      status.innerHTML = snapshotLabel(snapshot, state);
       const cards = [
         ['Регионов', snapshot.coverage.regions, 'национальная территориальная основа'],
         ['Городов', snapshot.coverage.cities, 'публичный географический каталог'],
@@ -147,7 +158,7 @@
         return;
       }
       grid.innerHTML = cards.map(([label, value, note]) => `
-        <article class="av-card av-card--outlined"><span>${escapeHtml(label)}</span><strong>${escapeHtml(localeContract().number(value))}</strong><p>${escapeHtml(note)}</p></article>
+        <article class="av-card av-card--outlined"><span>${escapeHtml(label)}</span><strong>${escapeHtml(localeContract().number(value))}</strong></article>
       `).join('');
     }
 
@@ -158,22 +169,24 @@
       if (!snapshot) {
         const state = options.loading ? 'loading' : (options.state || 'offline');
         setState(status, state);
+        required('#macro-version').textContent = localeContract().message(state);
         status.textContent = localeContract().message(state);
         grid.innerHTML = stateCard('Макро-срез QazLake', state === 'loading' ? 'Проверяем локальный выпуск…' : 'Отраслевой профиль продолжает работать без него.', state);
       } else {
         const provider = snapshot.provider;
         const state = localeContract().snapshotState(snapshot.retrieved_at);
         setState(status, state);
-        status.innerHTML = `${state === 'stale' ? escapeHtml(localeContract().message('stale')) + ' · ' : ''}Проверенный статический срез · ${escapeHtml(provider.service)} · ревизия ${escapeHtml(provider.source_revision)} · получен ${escapeHtml(dateLabel(snapshot.retrieved_at.slice(0, 10)))}`;
+        status.innerHTML = snapshotLabel(snapshot, state);
+        required('#macro-version').textContent = provider.service + ' · ' + provider.source_revision;
         if (!Array.isArray(snapshot.indicators) || snapshot.indicators.length === 0) {
           setState(status, 'empty');
           grid.innerHTML = stateCard('Макро-срез пуст', localeContract().message('empty'), 'empty');
         } else {
           grid.innerHTML = snapshot.indicators.map((item) => `
-          <article class="av-card av-card--outlined">
+          <article>
             <span>${escapeHtml(item.label)}</span>
             <strong>${escapeHtml(localeContract().unit(item.value, item.unit, { maximumFractionDigits: 2 }))}</strong>
-            <p>на ${escapeHtml(dateLabel(item.as_of))} · <a href="${httpsHref(item.source_url)}" target="_blank" rel="noreferrer">${escapeHtml(item.source)} ↗</a></p>
+            <p>${escapeHtml(dateLabel(item.as_of))} · <a href="${httpsHref(item.source_url)}" target="_blank" rel="noreferrer">${escapeHtml(item.source)} ↗</a></p>
           </article>
           `).join('');
         }
@@ -192,6 +205,8 @@
     function renderLayerRegistry(registry, options = {}) {
       const status = required('#layer-registry-status');
       const grid = required('#layer-registry-grid');
+      const filters = required('#layer-filters');
+      filters.hidden = !registry || !registry.layers.length;
       if (!registry) {
         const state = options.loading ? 'loading' : (options.state || 'offline');
         setState(status, state);
@@ -201,31 +216,32 @@
       }
       const state = localeContract().snapshotState(registry.retrieved_at);
       setState(status, state);
-      const provider = registry.provider;
-      const contractOnlyCount = registry.layers.filter((layer) => layer.dataset_status === 'contract_only').length;
-      status.textContent = `${state === 'stale' ? localeContract().message('stale') + ' · ' : ''}Проверенный реестр слоёв · ${provider.service} · ревизия ${provider.source_revision} · ${localeContract().number(registry.layers.length)} контрактов; ${localeContract().number(contractOnlyCount)} пока описывают только план подключения.`;
+      const total = registry.layers.length;
+      const meta = registry.layers.filter((layer) => layer.dataset_status === 'contract_only').length;
+      status.innerHTML = snapshotLabel(registry, state);
+      const counts = [total, total - meta, meta];
+      const buttons = Array.from(filters.querySelectorAll('button'));
+      buttons.forEach((button, i) => { button.querySelector('span').textContent = counts[i]; });
+      const selected = buttons.findIndex((button) => button.getAttribute('aria-pressed') === 'true');
       grid.innerHTML = registry.layers.map((layer, index) => {
-        const badgeClass = layer.dataset_status === 'contract_only' ? 'av-badge--info' : 'av-badge--success';
+        const kind = layer.dataset_status === 'contract_only' ? 2 : 1;
+        const scope = layer.coverage.status === 'complete' ? layerCoverageLabel(layer.coverage) : 'Частично';
+        const date = layer.freshness.data_updated_at;
+        const note = kind === 2 ? 'Только описание · без наблюдений' : (layer.coverage.geographies === 20 && layer.coverage.status === 'complete' ? '20 регионов' : scope);
         return `
-          <article class="av-card av-card--outlined av-layer-registry__card">
+          <details data-complete="${layer.coverage.status === 'complete'}" data-availability="${kind}" ${selected > 0 && selected !== kind ? 'hidden' : ''}>
+            <summary><b>${escapeHtml(layer.title)}</b><small><span>${escapeHtml(note)}</span>${date && kind === 1 ? ' · ' + escapeHtml(dateLabel(date)) : ''}</small></summary>
             <div class="av-layer-registry__body">
-              <div class="av-layer-registry__title-row">
-                <div class="av-layer-registry__header">
-                  <p class="av-layer-registry__eyebrow">0${index + 1} · ${escapeHtml(layer.kind)}</p>
-                  <h3>${escapeHtml(layer.title)}</h3>
-                </div>
-              <span class="av-badge ${badgeClass}" data-av-state="${layer.dataset_status === 'contract_only' ? 'contract-only' : 'success'}">${escapeHtml(layerStatusLabel(layer))}</span>
-              </div>
               <p class="av-layer-registry__description">${escapeHtml(layer.description)}</p>
               <dl class="av-layer-registry__metadata">
                 <div class="av-layer-registry__metadata-row"><dt>Покрытие</dt><dd>${escapeHtml(layerCoverageLabel(layer.coverage))}</dd></div>
                 <div class="av-layer-registry__metadata-row"><dt>Свежесть</dt><dd>${escapeHtml(layerFreshnessLabel(layer))}</dd></div>
                 <div class="av-layer-registry__metadata-row"><dt>Лицензия</dt><dd>${escapeHtml(licenseStatusLabel(layer.license?.status))} · ${escapeHtml(layer.provenance?.attribution || 'QazGeo')}</dd></div>
               </dl>
-              <p class="av-layer-registry__limit">${escapeHtml(layer.limitations)}</p>
+              <p class="av-layer-registry__limit">${escapeHtml(layer.id === 'water_objects_catalog' ? 'Каталог не содержит результатов гидрологических наблюдений. Полнота сведений по сезонам не подтверждена.' : layer.limitations)}</p>
               <div class="av-layer-registry__actions"><a class="av-layer-registry__action" href="${httpsHref(layer.contract_url)}" target="_blank" rel="noreferrer">Открыть контракт ↗</a><a class="av-layer-registry__source" href="${httpsHref(layer.source_url)}" target="_blank" rel="noreferrer">Источник ↗</a></div>
             </div>
-          </article>
+          </details>
         `;
       }).join('');
     }
@@ -235,6 +251,9 @@
       required('#toolbar-current').textContent = profile.name;
       required('#profile-code').textContent = profile.code;
       required('#profile-title').textContent = profile.name;
+      required('#sector-label').textContent = profile.short;
+      required('#profile-date').textContent = profile.asOf;
+      required('#more-indicators').href = httpsHref(profile.sourceUrl);
       required('#profile-summary').textContent = profile.summary;
       required('#profile-status').textContent = profile.status;
       required('#profile-release').textContent = profile.release;
@@ -256,22 +275,22 @@
       });
 
       required('#profile-kpis').innerHTML = profile.kpis.map((item) => `
-        <article class="av-card av-card--outlined"><strong>${escapeHtml(item.value)}</strong><span>${escapeHtml(item.label)}</span><small>${escapeHtml(item.period)}</small></article>
+        <article><strong>${escapeHtml(item.value)}</strong><span>${escapeHtml(item.label)}</span></article>
       `).join('');
       required('#indicator-rows').innerHTML = profile.indicators.map((item) => `
-        <div class="indicator-row" role="row">
-          <strong role="cell"><span class="mobile-cell-label">Показатель</span>${escapeHtml(item.name)}</strong>
-          <span class="indicator-value" role="cell"><span class="mobile-cell-label">Значение</span>${escapeHtml(item.value)} <small>${escapeHtml(item.unit)}</small></span>
-          <span role="cell"><span class="mobile-cell-label">Период</span>${escapeHtml(item.period)}</span>
-          <span role="cell"><span class="mobile-cell-label">Контекст</span>${escapeHtml(item.note)}</span>
-          <a role="cell" href="${httpsHref(item.url)}" target="_blank" rel="noreferrer"><span class="mobile-cell-label">Источник</span>открыть ↗</a>
-        </div>
+        <article class="av-card av-card--outlined">
+          <b>${escapeHtml(item.name)}</b>
+          <strong>${metricValue(item.value)} <small>${escapeHtml(item.unit)}</small></strong>
+          <div class="pair"><span>${escapeHtml(item.period === 'выпуск ' + profile.sourceReleaseId ? profile.asOf : item.period)}</span>
+          <a href="${httpsHref(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(new URL(item.url).hostname)} ↗</a></div>
+        </article>
       `).join('');
       const periodComparison = documentRef.querySelector('#period-comparison');
       if (periodComparison) {
         const comparisons = profile.indicators.filter((item) => /\sк\s|к предыдущему году|сравнени/i.test(item.period || '') || /сопоставлен/i.test(item.note || ''));
+        required('#period-detail').hidden = !comparisons.length;
         periodComparison.innerHTML = comparisons.length
-          ? comparisons.map((item) => `<div class="av-period-comparison__row" role="listitem"><span class="av-period-comparison__label">${escapeHtml(item.name)}</span><strong>${escapeHtml(localeContract().unit(item.value, item.unit, { maximumFractionDigits: 2 }))}</strong><span>${escapeHtml(item.period)}</span><a href="${httpsHref(item.url)}" target="_blank" rel="noreferrer">Источник ↗</a></div>`).join('')
+          ? comparisons.map((item) => `<div class="av-period-comparison__row" role="listitem"><span class="av-period-comparison__label">${escapeHtml(item.name)}</span><strong>${metricValue(item.value)} ${escapeHtml(item.unit)}</strong><span>${escapeHtml(item.period)}</span><a href="${httpsHref(item.url)}" target="_blank" rel="noreferrer">Источник ↗</a></div>`).join('')
           : stateCard('Сопоставление периодов', 'В текущем выпуске нет подтверждённых пар периодов.', 'empty');
         periodComparison.dataset.avState = comparisons.length ? 'success' : 'empty';
       }
@@ -305,30 +324,18 @@
       `).join('');
     }
 
-    function renderComparison(profileA, profileB) {
+    function renderComparison(profileA, profileB, differencesOnly) {
       const rows = Object.keys(profileA.coverage);
+      const diff = rows.filter((key) => profileA.coverage[key] !== profileB.coverage[key]);
+      const counts = [rows.length, diff.length];
+      documentRef.querySelectorAll('#difference-filters span').forEach((el, i) => { el.textContent = counts[i]; });
+      const cell = (state) => `<td class="state-${coverageState(state)}">${statusLabel(state)}</td>`;
       required('#compare-table').innerHTML = `
-        <div class="compare-row compare-table-head"><span>Слой профиля</span><strong>${escapeHtml(profileA.short)}</strong><strong>${escapeHtml(profileB.short)}</strong></div>
-        ${rows.map((label) => `
-          <div class="compare-row"><span>${escapeHtml(label)}</span><strong class="state-${coverageState(profileA.coverage[label])}">${statusLabel(profileA.coverage[label])}</strong><strong class="state-${coverageState(profileB.coverage[label])}">${statusLabel(profileB.coverage[label])}</strong></div>
-        `).join('')}
-      `;
-      const chart = documentRef.querySelector('#coverage-chart');
-      if (chart) {
-        const stateText = { gap: 'Пробел', partial: 'Частично', ready: 'Готово' };
-        const profileRows = [profileA, profileB].map((profile) => `
-          <div class="av-coverage-chart__group" data-profile="${escapeHtml(profile.id)}">
-            <h4 class="av-coverage-chart__label">${escapeHtml(profile.short)}</h4>
-            <div class="av-coverage-chart__plot" role="list" aria-label="Покрытие ${escapeHtml(profile.name)}">
-              ${rows.map((label) => {
-                const state = coverageState(profile.coverage[label]);
-                return `<div class="av-coverage-chart__row" role="listitem"><span class="av-coverage-chart__label">${escapeHtml(label)}</span><span class="av-coverage-chart__track" role="img" aria-label="${escapeHtml(stateText[state])}"><span class="av-coverage-chart__bar av-coverage-chart__bar--${state}"></span></span><span class="av-coverage-chart__value">${escapeHtml(stateText[state])}</span></div>`;
-              }).join('')}
-            </div>
-          </div>
-        `).join('');
-        chart.innerHTML = `<div class="av-coverage-chart__header"><h3 class="av-coverage-chart__title">Статусная диаграмма покрытия</h3><p class="av-coverage-chart__source">Источник: data/industry-profiles.v1.json · таблица ниже — альтернативный вид</p></div><ul class="av-coverage-chart__legend" aria-label="Легенда состояний"><li><span class="av-coverage-chart__swatch av-coverage-chart__swatch--ready" aria-hidden="true"></span>Готово</li><li><span class="av-coverage-chart__swatch av-coverage-chart__swatch--partial" aria-hidden="true"></span>Частично</li><li><span class="av-coverage-chart__swatch av-coverage-chart__swatch--gap" aria-hidden="true"></span>Пробел</li></ul>${profileRows}`;
-      }
+        <table><thead><tr><th scope="col">Раздел</th><th scope="col">${escapeHtml(profileA.short)}</th><th scope="col">${escapeHtml(profileB.short)}</th></tr></thead>
+        <tbody>${(differencesOnly ? diff : rows).map((key) => `
+          <tr class="compare-row${diff.includes(key) ? ' different' : ''}"><th scope="row">${escapeHtml(key)}</th>${cell(profileA.coverage[key])}${cell(profileB.coverage[key])}</tr>
+        `).join('')}</tbody></table>`;
+      required('#coverage-chart').innerHTML = `<span>Совпадения</span> · ${rows.length - diff.length} / ${rows.length}`;
     }
 
     return { renderComparison, renderLayerRegistry, renderProfile, renderPulse };

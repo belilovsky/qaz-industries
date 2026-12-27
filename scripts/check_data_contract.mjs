@@ -76,6 +76,8 @@ for (const [key, profile] of entries) {
     fail(`${key}.coverage must be an object`);
   }
   const coverage = Object.entries(profile.coverage);
+  if (JSON.stringify(registryProfile.coverage) !== JSON.stringify(profile.coverage)) fail(`${key}: JSON/JavaScript coverage mismatch`);
+  if (JSON.stringify(Object.keys(profile.coverage)) !== JSON.stringify(Object.keys(profiles.energy.coverage))) fail(`${key}: inconsistent comparison rows`);
   if (coverage.length < 1) fail(`${key}.coverage must not be empty`);
   coverage.forEach(([label, state]) => {
     requiredString(label, `${key}.coverage label`);

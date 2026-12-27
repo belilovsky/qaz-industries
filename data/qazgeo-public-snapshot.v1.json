@@ -3,12 +3,12 @@
   "status": "ready",
   "provider": {
     "service": "qazgeo",
-    "source_revision": "cffc8e7900236f2c28a7f58193e89cd660ddbfbc",
+    "source_revision": "a2b9dddc642f513794db41610d8cd7536e319fc6",
     "health_url": "https://qgeo.tech/health/ready",
     "layer_registry_url": "https://qgeo.tech/api/v1/layers",
     "geojson_url": "https://qgeo.tech/api/v1/mapregion/public/regions-geojson"
   },
-  "retrieved_at": "2026-09-16T14:36:08Z",
+  "retrieved_at": "2026-12-27T15:22:14Z",
   "publication_mode": "reviewed-static-snapshot",
   "coverage": {
     "regions": 20,

@@ -31,6 +31,9 @@
 
   function selectProfile(key, updateUrl = true) {
     activeProfile = profiles[key] || profiles.energy;
+    first.value = activeProfile.id;
+    if (first.value === second.value) second.value = first.value === 'energy' ? 'farm' : 'energy';
+    renderComparison();
     view.renderProfile(activeProfile);
     renderSnapshotModules();
     if (updateUrl) {
@@ -40,11 +43,30 @@
     }
   }
 
+  const first = document.querySelector('#compare-a');
+  const second = document.querySelector('#compare-b');
+  const differences = document.querySelectorAll('#difference-filters button');
   function renderComparison() {
-    const profileA = profiles[document.querySelector('#compare-a').value];
-    const profileB = profiles[document.querySelector('#compare-b').value];
-    view.renderComparison(profileA, profileB);
+    for (const [control, other] of [[first, second], [second, first]]) {
+      for (const option of control.options) option.disabled = option.value === other.value;
+    }
+    view.renderComparison(profiles[first.value], profiles[second.value], differences[1].getAttribute('aria-pressed') === 'true');
   }
+  differences.forEach((button) => button.addEventListener('click', () => {
+    differences.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    renderComparison();
+  }));
+  document.querySelector('#exchange').addEventListener('click', () => {
+    [first.value, second.value] = [second.value, first.value];
+    renderComparison();
+  });
+  const filters = document.querySelectorAll('#layer-filters button');
+  filters.forEach((button, index) => button.addEventListener('click', () => {
+    filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    for (const layer of document.querySelectorAll('[data-availability]')) {
+      layer.hidden = index !== 0 && Number(layer.dataset.availability) !== index;
+    }
+  }));
 
   async function loadSnapshot({ path, validate, assign, stateKey, label, render }) {
     try {
@@ -65,7 +87,6 @@
 
   const initialSector = new URLSearchParams(window.location.search).get('sector');
   selectProfile(profileKeys.includes(initialSector) ? initialSector : 'energy', false);
-  renderComparison();
   locale?.onChange?.(() => {
     view.renderProfile(activeProfile);
     renderSnapshotModules();

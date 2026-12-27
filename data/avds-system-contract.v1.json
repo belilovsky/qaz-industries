@@ -6,7 +6,7 @@
     "avds_version": "4.6.0",
     "package_source_revision": "88387252684aefd6b37ad34c55d3a9df537e2832",
     "control_plane_revision": "b5be3206d99726a25880b3d2c2ee92e7e96aa8a8",
-    "synchronized_at": "2026-09-27T13:44:10Z",
+    "synchronized_at": "2026-12-27T15:28:39Z",
     "package_runtime_receipt": "data/avds-package-runtime.v1.json",
     "connected_files": [
       {
@@ -23,7 +23,7 @@
       },
       {
         "path": "styles.css",
-        "sha256": "ecf766e6e0d58049b78da12a2603cbf736c2bf5a95d3554715b44984221d7dd7"
+        "sha256": "3a7b1bb527ff424148688b447c712c017891542777571f530cd9e390215b8148"
       },
       {
         "path": "card-context.css",
@@ -39,11 +39,11 @@
       },
       {
         "path": "locale.js",
-        "sha256": "3ae00b8bcfc7b22b7b1a3765dab4a1540c17ce9acfbbafa9672fec21e0a11e3c"
+        "sha256": "6f8d0dfc95b6e9fa9d7a638bc170e49743bc0aaae35033cdd531d669441b5dff"
       },
       {
         "path": "data/ui-locale.v1.json",
-        "sha256": "1c2ee2409e64e325433d78fee71d7ec0259febf59469627e16070aa03cbce0bc"
+        "sha256": "028fe86da07a436bcc818e98c45b148256ce36e79b23816ebdd8fb773463f578"
       },
       {
         "path": "package.json",

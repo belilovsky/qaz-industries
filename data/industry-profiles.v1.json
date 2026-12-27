@@ -2,21 +2,108 @@
   "schema_version": "qaz-industries-public-profiles-v1",
   "product_id": "qaz-industries",
   "profiles": [
-    {"id": "energy", "name": "Энергетика", "source": "https://qz.energy/", "source_release_id": "qz-energy-v2-content-restoration-20260913-1225", "release": "Выпуск qz-energy-v2-content-restoration-20260913-1225 · данные на 29 августа"},
-    {"id": "space", "name": "Космическая отрасль", "source": "https://qazaqstan.space/", "source_release_id": "20260924T130716Z-b60a2bb-static-release", "release": "Выпуск 20260924T130716Z-b60a2bb-static-release · данные на 28 августа"},
-    {"id": "farm", "name": "Сельское хозяйство", "source": "https://qaz.farm/", "source_release_id": "2026-08-21.1", "release": "Выпуск 2026-08-21.1 · данные на 15 сентября"},
-    {"id": "water", "name": "Водоёмы и рыболовство", "source": "https://qaz.fish/", "source_release_id": "qazgeo-20260827T172952105z", "release": "Выпуск qazgeo-20260827T172952105z · данные на 27 августа"}
+    {
+      "id": "energy",
+      "name": "Энергетика",
+      "source": "https://qz.energy/",
+      "source_release_id": "qz-energy-v2-content-restoration-20260913-1225",
+      "release": "Выпуск qz-energy-v2-content-restoration-20260913-1225 · данные на 29 августа",
+      "coverage": {
+        "Показатели": "ready",
+        "Карта": "ready",
+        "Паспорта объектов": "ready",
+        "Редакция": "ready",
+        "Машинные данные": "partial",
+        "Практические сервисы": "gap",
+        "Методика и источники": "ready"
+      }
+    },
+    {
+      "id": "space",
+      "name": "Космическая отрасль",
+      "source": "https://qazaqstan.space/",
+      "source_release_id": "20261227T143938Z-74e0d40-qazgeo",
+      "release": "Выпуск 20261227T143938Z-74e0d40-qazgeo · данные на 28 августа",
+      "coverage": {
+        "Показатели": "partial",
+        "Карта": "ready",
+        "Паспорта объектов": "ready",
+        "Редакция": "ready",
+        "Машинные данные": "ready",
+        "Практические сервисы": "partial",
+        "Методика и источники": "ready"
+      }
+    },
+    {
+      "id": "farm",
+      "name": "Сельское хозяйство",
+      "source": "https://qaz.farm/",
+      "source_release_id": "2026-08-21.1",
+      "release": "Выпуск 2026-08-21.1 · данные на 15 сентября",
+      "coverage": {
+        "Показатели": "ready",
+        "Карта": "ready",
+        "Паспорта объектов": "partial",
+        "Редакция": "ready",
+        "Машинные данные": "ready",
+        "Практические сервисы": "ready",
+        "Методика и источники": "ready"
+      }
+    },
+    {
+      "id": "water",
+      "name": "Водоёмы и рыболовство",
+      "source": "https://qaz.fish/",
+      "source_release_id": "qazgeo-20260827T172952105z",
+      "release": "Выпуск qazgeo-20260827T172952105z · данные на 27 августа",
+      "coverage": {
+        "Показатели": "partial",
+        "Карта": "ready",
+        "Паспорта объектов": "ready",
+        "Редакция": "ready",
+        "Машинные данные": "ready",
+        "Практические сервисы": "ready",
+        "Методика и источники": "ready"
+      }
+    }
   ],
   "machine_entrypoints": [
-    {"label": "Профили отраслей", "url": "https://qaz.industries/data/industry-profiles.v1.json"},
-    {"label": "Публичный срез QazLake", "url": "https://qaz.industries/data/qazlake-public-snapshot.v1.json"},
-    {"label": "Публичный срез QazGeo", "url": "https://qaz.industries/data/qazgeo-public-snapshot.v1.json"},
-    {"label": "Реальные границы QazGeo GeoJSON", "url": "https://qaz.industries/data/qazgeo-regions-public.v1.geojson"},
-    {"label": "Тематический контракт выпуска", "url": "https://qaz.industries/data/qaz-industries-thematic-release.v1.json"},
-    {"label": "Реестр", "url": "https://qaz.industries/data/portfolio-integration-registry.v1.json"},
-    {"label": "Манифест Platform", "url": "https://qaz.industries/qdev-project.json"},
-    {"label": "Контракт принятия QazStack", "url": "https://qaz.industries/qazstack-consumer.v1.json"},
-    {"label": "Продуктовый контракт QazStack", "url": "https://qaz.industries/qazstack-consumer.json"}
+    {
+      "label": "Профили отраслей",
+      "url": "https://qaz.industries/data/industry-profiles.v1.json"
+    },
+    {
+      "label": "Публичный срез QazLake",
+      "url": "https://qaz.industries/data/qazlake-public-snapshot.v1.json"
+    },
+    {
+      "label": "Публичный срез QazGeo",
+      "url": "https://qaz.industries/data/qazgeo-public-snapshot.v1.json"
+    },
+    {
+      "label": "Реальные границы QazGeo GeoJSON",
+      "url": "https://qaz.industries/data/qazgeo-regions-public.v1.geojson"
+    },
+    {
+      "label": "Тематический контракт выпуска",
+      "url": "https://qaz.industries/data/qaz-industries-thematic-release.v1.json"
+    },
+    {
+      "label": "Реестр",
+      "url": "https://qaz.industries/data/portfolio-integration-registry.v1.json"
+    },
+    {
+      "label": "Манифест Platform",
+      "url": "https://qaz.industries/qdev-project.json"
+    },
+    {
+      "label": "Контракт принятия QazStack",
+      "url": "https://qaz.industries/qazstack-consumer.v1.json"
+    },
+    {
+      "label": "Продуктовый контракт QazStack",
+      "url": "https://qaz.industries/qazstack-consumer.json"
+    }
   ],
   "public_boundary": "Только проверенные статические срезы и метаданные ссылок; QAZ.INDUSTRIES не публикует исходные наблюдения QazLake, закрытые очереди или учётные данные."
 }
